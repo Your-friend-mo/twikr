@@ -1,0 +1,12 @@
+# Twikr.ai — Verified Apps & Patches for Mobile
+
+> Twikr.ai provides verified patches, feature unlocks, and offline builds for iOS and Android games and mobile applications. Every build passes through an automated three-tier verification process: multi-engine malware scanning, SHA-256 cryptographic checksum publication, and manual hardware testing.
+
+## Core Documentation & Pages
+
+- [All Apps Catalog](https://twikr.ai/): Comprehensive listing of all 175+ verified mobile game patches and utility unlocks.
+- [Mobile Games](https://twikr.ai/#games): In-game resource tools, offline modes, and verified patches for leading mobile gaming titles.
+- [Mobile Applications](https://twikr.ai/#apps): Productivity, media editing, and customization tools with unlocked premium features.
+- [Coupons & Unlocks](https://twikr.ai/#coupons): Verified promotional access codes and seasonal coupon offers.
+- [Security & Verification Standards](https://twikr.ai/#verification): Detailed technical explanation of SHA-256 checksums, automated scans, and testing protocols.
+- [About & Contact](https://twikr.ai/#contact): Identity, editorial review standards, copyright compliance, and inquiry channels.
