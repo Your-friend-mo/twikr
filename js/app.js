@@ -95,6 +95,308 @@
   }
 
   // ==========================================================================
+  // International Search Engine with Typo Tolerance & Semantic Intelligence
+  // ==========================================================================
+
+  /**
+   * Unicode-aware text normalizer:
+   * Strips accents/diacritics across international alphabets (é -> e, ü -> u, ñ -> n, etc.)
+   * Folds case, removes special symbols, and collapses whitespace.
+   */
+  function normalizeText(str) {
+    if (!str) return "";
+    return String(str)
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .replace(/[^\p{L}\p{N}\s]/gu, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  /**
+   * Fast bounded Levenshtein edit distance with early exit.
+   */
+  function levenshtein(a, b, maxDist = 2) {
+    if (a === b) return 0;
+    const la = a.length;
+    const lb = b.length;
+    if (Math.abs(la - lb) > maxDist) return maxDist + 1;
+    if (la === 0) return lb;
+    if (lb === 0) return la;
+
+    let prev = new Array(lb + 1);
+    let curr = new Array(lb + 1);
+    for (let j = 0; j <= lb; j++) prev[j] = j;
+
+    for (let i = 1; i <= la; i++) {
+      curr[0] = i;
+      let minVal = curr[0];
+      const ca = a.charCodeAt(i - 1);
+      for (let j = 1; j <= lb; j++) {
+        const cost = ca === b.charCodeAt(j - 1) ? 0 : 1;
+        curr[j] = Math.min(prev[j] + 1, curr[j - 1] + 1, prev[j - 1] + cost);
+        if (curr[j] < minVal) minVal = curr[j];
+      }
+      if (minVal > maxDist) return maxDist + 1;
+      const tmp = prev;
+      prev = curr;
+      curr = tmp;
+    }
+    return prev[lb];
+  }
+
+  // Phonetic & common typo mapping to canonical tokens
+  const PHONETIC_MAP = {
+    spotfy: "spotify",
+    spotifi: "spotify",
+    spotifay: "spotify",
+    spoti: "spotify",
+    spoty: "spotify",
+    warcraf: "warcraft",
+    warcarft: "warcraft",
+    warkraft: "warcraft",
+    warkraf: "warcraft",
+    pokmon: "pokemon",
+    pokemone: "pokemon",
+    pokemongo: "pokemon",
+    pokimon: "pokemon",
+    pokeymon: "pokemon",
+    monoply: "monopoly",
+    monopolygo: "monopoly",
+    monopoli: "monopoly",
+    monopli: "monopoly",
+    literoom: "lightroom",
+    lightrom: "lightroom",
+    litrom: "lightroom",
+    lighroom: "lightroom",
+    tindr: "tinder",
+    tynder: "tinder",
+    tinderplus: "tinder",
+    autoclik: "autoclicker",
+    autocliker: "autoclicker",
+    autoclick: "autoclicker",
+    autoclic: "autoclicker",
+    browl: "brawl",
+    braul: "brawl",
+    brawlstar: "brawl",
+    brawlstars: "brawl",
+    brawls: "brawl",
+    subwy: "subway",
+    subwaysurfer: "subway",
+    happymd: "happymod",
+    happymod: "happymod",
+    hapymod: "happymod",
+    melon: "melonx",
+    melnx: "melonx",
+    uyou: "uyouenhanced",
+    youenhanced: "uyouenhanced",
+    yt: "uyouenhanced",
+    youtube: "uyouenhanced",
+    dls: "dls",
+    dreamleague: "dls",
+    socer: "dls",
+    soker: "dls",
+    sims: "sims",
+    sim: "sims",
+    simpson: "sims",
+    vsco: "vsco",
+    visco: "vsco",
+    nova: "nova",
+    grimsoul: "grim",
+    tomodachi: "tomodachi",
+    tomadachi: "tomodachi",
+    carparking: "car"
+  };
+
+  // Synonyms and semantic intent mappings
+  const SYNONYM_MAP = {
+    music: ["spotify", "spotilife", "uyouenhanced", "audio", "song", "tunes"],
+    song: ["spotify", "spotilife"],
+    songs: ["spotify", "spotilife"],
+    audio: ["spotify", "spotilife", "uyouenhanced"],
+    tracks: ["spotify", "spotilife"],
+    photo: ["lightroom", "vsco", "camera", "editor"],
+    photos: ["lightroom", "vsco"],
+    camera: ["lightroom", "vsco"],
+    picture: ["lightroom", "vsco"],
+    pictures: ["lightroom", "vsco"],
+    editor: ["lightroom", "vsco", "editing"],
+    editing: ["lightroom", "vsco"],
+    filter: ["vsco", "lightroom"],
+    filters: ["vsco", "lightroom"],
+    preset: ["lightroom", "vsco"],
+    presets: ["lightroom", "vsco"],
+    raw: ["lightroom"],
+    soccer: ["dls", "football"],
+    football: ["dls", "soccer"],
+    futbol: ["dls"],
+    fifa: ["dls"],
+    dating: ["tinder"],
+    dates: ["tinder"],
+    matches: ["tinder"],
+    swipe: ["tinder"],
+    swipes: ["tinder"],
+    cards: ["pokemon"],
+    card: ["pokemon"],
+    tcg: ["pokemon"],
+    booster: ["pokemon"],
+    dice: ["monopoly"],
+    board: ["monopoly"],
+    boardgame: ["monopoly"],
+    rolls: ["monopoly"],
+    click: ["autoclicker"],
+    clicker: ["autoclicker"],
+    auto: ["autoclicker"],
+    tap: ["autoclicker"],
+    tapper: ["autoclicker"],
+    macro: ["autoclicker"],
+    racing: ["car parking"],
+    car: ["car parking"],
+    cars: ["car parking"],
+    parking: ["car parking"],
+    drive: ["car parking"],
+    driving: ["car parking"],
+    coupon: ["spotify", "coupon"],
+    coupons: ["spotify", "coupon"],
+    discount: ["spotify", "coupon"],
+    voucher: ["spotify", "coupon"],
+    deal: ["spotify", "coupon"],
+    free: ["coins", "gems", "sigils", "dice"],
+    gems: ["baseball", "golf", "brawl"],
+    coins: ["baseball", "golf", "dls", "car parking", "brawl"],
+    sigils: ["warcraft"],
+    gold: ["warcraft", "pokemon"],
+    keys: ["choices"],
+    diamonds: ["choices", "dls"],
+    simoleons: ["sims"],
+    life: ["sims", "tomodachi"],
+    simulation: ["sims", "tomodachi"],
+    mod: ["happymod", "spotilife", "unlocked"],
+    mods: ["happymod", "spotilife", "unlocked"],
+    hack: ["warcraft", "pokemon", "monopoly", "brawl", "dls"],
+    cheats: ["warcraft", "pokemon", "monopoly", "brawl", "dls"],
+    unlocked: ["tinder", "lightroom", "vsco", "spotilife", "autoclicker"],
+    launcher: ["nova", "apk installer"],
+    video: ["uyouenhanced", "vsco"],
+    youtube: ["uyouenhanced"]
+  };
+
+  /**
+   * Scores an item against a search query.
+   * Returns a numeric relevance score (0 = no match, >0 = match).
+   */
+  function scoreItemRelevance(item, rawQuery) {
+    if (!rawQuery || !rawQuery.trim()) return 1;
+    const q = normalizeText(rawQuery);
+    if (!q) return 1;
+
+    const nameNorm = normalizeText(item.name);
+    const nameWords = nameNorm.split(" ");
+    const tagsNorm = (item.tags || []).map(normalizeText);
+    const catNorm = normalizeText(item.category);
+    const descNorm = normalizeText(item.description);
+
+    // Single letter search: matches on initial letters of title, words, tags, category
+    if (q.length === 1) {
+      if (nameNorm.startsWith(q)) return 500;
+      if (nameWords.some((w) => w.startsWith(q))) return 300;
+      if (tagsNorm.some((t) => t.startsWith(q) || t.split(" ").some((w) => w.startsWith(q)))) return 120;
+      if (catNorm.startsWith(q)) return 80;
+      return 0;
+    }
+
+    // Multi-char query matching
+    let score = 0;
+    if (nameNorm === q) score += 800;
+    else if (nameNorm.startsWith(q)) score += 500;
+    else if (nameNorm.includes(q)) score += 300;
+
+    const tokens = q.split(" ").filter(Boolean);
+    let matchedCount = 0;
+
+    for (const tok of tokens) {
+      const canonicalTok = PHONETIC_MAP[tok] || tok;
+      let tScore = 0;
+
+      // 1. Title word exact & prefix matches
+      for (const w of nameWords) {
+        if (w === tok || w === canonicalTok) {
+          tScore = Math.max(tScore, 280);
+        } else if (w.startsWith(tok) || w.startsWith(canonicalTok)) {
+          tScore = Math.max(tScore, 200);
+        } else if (tok.startsWith(w) || canonicalTok.startsWith(w)) {
+          tScore = Math.max(tScore, 180);
+        } else if (tok.length >= 3 && w.length >= 3) {
+          const d = levenshtein(tok, w, 2);
+          if (d <= 1) {
+            tScore = Math.max(tScore, 220 - d * 30);
+          } else if (d <= 2 && tok.length >= 5) {
+            tScore = Math.max(tScore, 160 - d * 25);
+          }
+        }
+      }
+
+      // 2. Tag matches
+      for (const t of tagsNorm) {
+        if (t === tok || t === canonicalTok) {
+          tScore = Math.max(tScore, 180);
+        } else if (t.includes(tok) || t.includes(canonicalTok)) {
+          tScore = Math.max(tScore, 140);
+        } else if (t.split(" ").some((tw) => tw.startsWith(tok) || tw.startsWith(canonicalTok))) {
+          tScore = Math.max(tScore, 120);
+        } else if (tok.length >= 4) {
+          for (const tw of t.split(" ")) {
+            if (tw.length >= 4 && levenshtein(tok, tw, 1) <= 1) {
+              tScore = Math.max(tScore, 110);
+            }
+          }
+        }
+      }
+
+      // 3. Category match
+      if (catNorm === tok || catNorm === canonicalTok) {
+        tScore = Math.max(tScore, 130);
+      } else if (catNorm.startsWith(tok)) {
+        tScore = Math.max(tScore, 80);
+      }
+
+      // 4. Synonym & semantic intent lookup
+      const synTargets = [
+        ...(SYNONYM_MAP[tok] || []),
+        ...(SYNONYM_MAP[canonicalTok] || [])
+      ];
+      for (const syn of synTargets) {
+        if (nameNorm.includes(syn)) {
+          tScore = Math.max(tScore, 210);
+        } else if (tagsNorm.some((t) => t.includes(syn))) {
+          tScore = Math.max(tScore, 150);
+        } else if (catNorm === syn) {
+          tScore = Math.max(tScore, 90);
+        }
+      }
+
+      // 5. Description match
+      if (descNorm.includes(tok) || descNorm.includes(canonicalTok)) {
+        tScore = Math.max(tScore, 50);
+      }
+
+      if (tScore > 0) {
+        matchedCount++;
+        score += tScore;
+      }
+    }
+
+    if (matchedCount === 0) return 0;
+
+    const ratio = matchedCount / tokens.length;
+    score *= 0.3 + 0.7 * ratio;
+    if (matchedCount === tokens.length) score += 150;
+
+    return score;
+  }
+
+  // ==========================================================================
   // Filtering & Rendering Catalog
   // ==========================================================================
   function updateCategoryCounts() {
@@ -110,28 +412,39 @@
   }
 
   function getFilteredItems() {
-    const q = state.query.trim().toLowerCase();
+    const rawQ = state.query.trim();
+    const hasQuery = rawQ.length > 0;
+
     let list = CATALOG.filter((item) => {
-      if (state.category !== "all" && item.category !== state.category) return false;
       if (state.platform !== "all" && !item.platforms.includes(state.platform)) return false;
-      if (q) {
-        const haystack = [item.name, item.category, item.description, ...(item.tags || [])]
-          .join(" ")
-          .toLowerCase();
-        return haystack.includes(q);
-      }
       return true;
     });
 
-    if (q) {
-      // Relevance: title matches first, then popularity
-      list.sort((a, b) => {
-        const aTitle = a.name.toLowerCase().includes(q) ? 1 : 0;
-        const bTitle = b.name.toLowerCase().includes(q) ? 1 : 0;
-        if (bTitle !== aTitle) return bTitle - aTitle;
-        return b.popularity - a.popularity;
+    if (hasQuery) {
+      const scored = [];
+      for (const item of list) {
+        const score = scoreItemRelevance(item, rawQ);
+        if (score > 0) {
+          // If the user selected a category, grant an affinity bonus to that category,
+          // but gracefully keep matching apps across other categories visible
+          const catBonus = state.category !== "all" && item.category === state.category ? 40 : 0;
+          scored.push({ item, score: score + catBonus });
+        }
+      }
+
+      scored.sort((a, b) => {
+        if (b.score !== a.score) return b.score - a.score;
+        return (b.item.popularity || 0) - (a.item.popularity || 0);
       });
-    } else if (state.sort === "az") {
+
+      return scored.map((s) => s.item);
+    }
+
+    if (state.category !== "all") {
+      list = list.filter((item) => item.category === state.category);
+    }
+
+    if (state.sort === "az") {
       list.sort((a, b) => a.name.localeCompare(b.name));
     } else {
       list.sort((a, b) => b.popularity - a.popularity);
@@ -786,21 +1099,47 @@
     });
 
     // Search inputs
+    const syncUrlQuery = (q) => {
+      try {
+        const url = new URL(window.location.href);
+        if (q && q.trim()) {
+          url.searchParams.set("q", q.trim());
+        } else {
+          url.searchParams.delete("q");
+          url.searchParams.delete("search");
+        }
+        window.history.replaceState(null, "", url.toString());
+      } catch (err) {}
+    };
+
     const onSearchInput = (e) => {
       state.query = e.target.value;
       if (state.legalView) closeLegalPage();
       syncSearchUI();
       renderCatalog();
+      syncUrlQuery(state.query);
     };
     desktopSearchInput.addEventListener("input", onSearchInput);
     mobileSearchInput.addEventListener("input", onSearchInput);
     desktopSearchInput.addEventListener("focus", syncSearchUI);
     desktopSearchInput.addEventListener("blur", syncSearchUI);
 
+    const onSearchKeydown = (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        e.target.blur();
+      } else if (e.key === "Escape") {
+        clearSearch();
+      }
+    };
+    desktopSearchInput.addEventListener("keydown", onSearchKeydown);
+    mobileSearchInput.addEventListener("keydown", onSearchKeydown);
+
     const clearSearch = () => {
       state.query = "";
       syncSearchUI();
       renderCatalog();
+      syncUrlQuery("");
       desktopSearchInput.focus();
     };
     desktopSearchClear.addEventListener("click", clearSearch);
@@ -808,6 +1147,7 @@
       state.query = "";
       syncSearchUI();
       renderCatalog();
+      syncUrlQuery("");
     });
 
     // Suggestion chips
@@ -817,6 +1157,7 @@
       state.query = state.query.toLowerCase() === chip.dataset.query.toLowerCase() ? "" : chip.dataset.query;
       syncSearchUI();
       renderCatalog();
+      syncUrlQuery(state.query);
     });
 
     // Empty reset
@@ -825,6 +1166,7 @@
       state.platform = "all";
       state.query = "";
       syncSearchUI();
+      syncUrlQuery("");
       platformSegment.querySelectorAll(".seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.platform === "all"));
       renderCatalog();
     });
@@ -876,6 +1218,14 @@
   }
 
   // Boot
+  try {
+    const urlParams = new URLSearchParams(window.location.search);
+    const initialQuery = urlParams.get("q") || urlParams.get("search");
+    if (initialQuery) {
+      state.query = initialQuery.trim();
+    }
+  } catch (err) {}
+
   applyTheme(state.theme);
   updateCategoryCounts();
   renderCatalog();
