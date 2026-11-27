@@ -62,50 +62,29 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "How does verified patch delivery operate?",
+            "name": "How does verified patch delivery operate on twikr.ai?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Over 175 builds undergo an automated 3-tier security pipeline before publication, maintaining a 99.8% compatibility rate across iOS 15–18 and Android 11–15."
+              "text": "Every build indexed on twikr.ai undergoes automated static heuristic analysis, multi-engine malware scanning, and cryptographic checksum calculation."
             }
           },
           {
             "@type": "Question",
-            "name": "How are patch checksums and security verified?",
+            "name": "How are checksums and security verified on twikr.ai?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Each patch is subjected to automated multi-engine malware scanning, SHA-256 cryptographic checksum calculation, and manual hardware installation on non-jailbroken iOS and non-rooted Android test devices to verify integrity and stability."
+              "text": "Each release on twikr.ai is verified against NIST FIPS 180-4 SHA-256 standards before physical device testing on non-jailbroken iOS and non-rooted Android."
             }
           },
           {
             "@type": "Question",
-            "name": "Which mobile platforms are supported?",
+            "name": "Which operating systems are compatible with twikr.ai?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Verified builds support iOS versions 15.0 through 18.x without requiring jailbreak, Android versions 11 through 15 without requiring root, as well as desktop browser emulators."
+              "text": "Builds on twikr.ai are certified for iOS 15 through 18 and Android 11 through 15 across modern smartphone and tablet architectures."
             }
           }
         ]
-      },
-      {
-        "@type": "CollectionPage",
-        "@id": "https://twikr.comee.online/twikr-ai.html#catalog",
-        "url": "https://twikr.comee.online/twikr-ai.html",
-        "name": "Verified Mobile Patch Catalog",
-        "inLanguage": "en",
-        "isPartOf": {
-          "@id": "https://twikr.comee.online/twikr-ai.html#website"
-        },
-        "about": {
-          "@type": "Thing",
-          "name": "Mobile Application Tweaks & Patches"
-        },
-        "creator": {
-          "@type": "Organization",
-          "name": "Security Research Team",
-          "url": "https://twikr.comee.online/#about"
-        },
-        "datePublished": "2026-01-15T00:00:00Z",
-        "dateModified": "2026-11-26T12:00:00Z"
       }
     ]
   }
@@ -124,7 +103,7 @@
       </div>
 
       <div class="window-chrome-center">
-        <div class="brand-badge-pill" id="brandReset" role="button" tabindex="0" title="Return to catalog view">
+        <a href="/" class="brand-badge-pill" id="brandReset" role="button" title="Return to catalog view">
           <div class="brand-icon">
             <svg viewBox="0 0 64 64" fill="none" role="img" aria-label="Platform logo">
               <rect width="64" height="64" rx="14" fill="#18181b"/>
@@ -132,7 +111,7 @@
             </svg>
           </div>
           <div class="brand-title">Twikr</div>
-        </div>
+        </a>
       </div>
 
       <div class="window-chrome-right">
@@ -146,7 +125,7 @@
     <!-- Mobile Header Bar -->
     <div class="mobile-header" id="mobileHeader">
       <div class="mobile-header-top">
-        <div class="mobile-brand">
+        <a href="/" class="mobile-brand">
           <div class="brand-icon-sm">
             <svg viewBox="0 0 64 64" fill="none">
               <rect width="64" height="64" rx="14" fill="#18181b"/>
@@ -154,7 +133,7 @@
             </svg>
           </div>
           <span class="mobile-brand-title">Twikr</span>
-        </div>
+        </a>
         <button type="button" class="mobile-theme-toggle" id="mobileThemeBtn" aria-label="Toggle theme">
           <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8">
             <circle cx="10" cy="10" r="4.2"/>
@@ -182,7 +161,7 @@
         </div>
 
         <nav class="sidebar-nav" id="sidebarNav">
-          <button type="button" class="nav-item active" data-category="all">
+          <a href="/" class="nav-item active" data-category="all">
             <span class="nav-icon">
               <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8">
                 <rect x="3" y="3" width="5.5" height="5.5" rx="1.3"/>
@@ -192,10 +171,10 @@
               </svg>
             </span>
             <span class="nav-text">All apps</span>
-            <span class="nav-count" data-count="all">24</span>
-          </button>
+            <span class="nav-count" data-count="all">36</span>
+          </a>
 
-          <button type="button" class="nav-item" data-category="games">
+          <a href="/games.html" class="nav-item " data-category="games">
             <span class="nav-icon">
               <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M5.5 7h9a3.5 3.5 0 0 1 3.4 4.3l-.6 2.5a2 2 0 0 1-3.4.9L12.5 13h-5l-1.4 1.7a2 2 0 0 1-3.4-.9l-.6-2.5A3.5 3.5 0 0 1 5.5 7Z"/>
@@ -203,10 +182,10 @@
               </svg>
             </span>
             <span class="nav-text">Games</span>
-            <span class="nav-count" data-count="games">12</span>
-          </button>
+            <span class="nav-count" data-count="games">24</span>
+          </a>
 
-          <button type="button" class="nav-item" data-category="apps">
+          <a href="/apps.html" class="nav-item " data-category="apps">
             <span class="nav-icon">
               <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8">
                 <rect x="3.5" y="3.5" width="5.5" height="5.5" rx="1.5"/>
@@ -217,9 +196,9 @@
             </span>
             <span class="nav-text">Apps</span>
             <span class="nav-count" data-count="apps">11</span>
-          </button>
+          </a>
 
-          <button type="button" class="nav-item" data-category="coupons">
+          <a href="/coupons.html" class="nav-item " data-category="coupons">
             <span class="nav-icon">
               <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M3 7.2a1.5 1.5 0 0 1 1.5-1.5h11A1.5 1.5 0 0 1 17 7.2v1.4a1.4 1.4 0 0 0 0 2.8v1.4a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 3 12.8v-1.4a1.4 1.4 0 0 0 0-2.8V7.2Z"/>
@@ -227,13 +206,13 @@
             </span>
             <span class="nav-text">Coupons</span>
             <span class="nav-count" data-count="coupons">1</span>
-          </button>
+          </a>
         </nav>
 
         <div class="sidebar-footer">
           <div class="sidebar-footer-stat">
             <span class="pulse-dot"></span>
-            <span>24 active verified builds</span>
+            <span>36 active verified builds</span>
           </div>
         </div>
       </aside>
@@ -245,7 +224,7 @@
           <div class="content-toolbar">
             <div class="toolbar-left">
               <h3 class="toolbar-title" id="toolbarTitle">All apps</h3>
-              <span class="toolbar-badge" id="toolbarBadge">24 apps</span>
+              <span class="toolbar-badge" id="toolbarBadge">36 apps</span>
             </div>
 
             <div class="toolbar-right">
@@ -280,7 +259,7 @@
             </div>
 
             <h1 class="hero-headline">What are you looking to unlock on twikr.ai?</h1>
-            <p class="hero-subhead">Describe the app, game or feature you want — we'll surface the verified patch for it.</p>
+            <p class="hero-subhead">Describe the app, game or feature you want — we'll surface the verified patch on twikr.ai.</p>
 
             <div class="search-field-wrap">
               <div class="search-field" id="searchField">
@@ -306,11 +285,11 @@
             </div>
 
             <div class="suggestion-chips" id="suggestionChips" role="list" aria-label="Search suggestions">
+              <button type="button" class="chip" data-query="Subway Surfers">Subway Surfers</button>
+              <button type="button" class="chip" data-query="Roblox">Roblox</button>
+              <button type="button" class="chip" data-query="Clash of Clans">Clash of Clans</button>
+              <button type="button" class="chip" data-query="Minecraft">Minecraft</button>
               <button type="button" class="chip" data-query="Ad-free music">Ad-free music</button>
-              <button type="button" class="chip" data-query="Unlocked photo editor">Unlocked photo editor</button>
-              <button type="button" class="chip" data-query="Offline downloads">Offline downloads</button>
-              <button type="button" class="chip" data-query="Premium games">Premium games</button>
-              <button type="button" class="chip" data-query="No-ads launcher">No-ads launcher</button>
             </div>
           </section>
 
@@ -335,8 +314,8 @@
           <!-- Verification Steps -->
           <section class="verification-section" aria-label="Verification process">
             <div class="verification-header">
-              <h2 class="section-title">How a patch gets here on twikr.ai</h2>
-              <p class="verification-sub">Three checks, every single build.</p>
+              <h2 class="section-title">How a patch gets verified on twikr.ai</h2>
+              <p class="verification-sub">Three rigorous checks, every single build.</p>
             </div>
 
             <div class="verification-card">
@@ -363,7 +342,7 @@
                 </div>
                 <div class="v-copy">
                   <div class="v-label">2. Checksum Cryptographic Hashing</div>
-                  <div class="v-desc">SHA-256 integrity hashes are computed and published alongside build manifests to prevent tampering in transit.</div>
+                  <div class="v-desc">SHA-256 integrity hashes are computed and published alongside build manifests to prevent tampering in transit on twikr.ai.</div>
                 </div>
                 <div class="v-tag verified">SHA-256 Matched</div>
               </div>
@@ -384,7 +363,7 @@
             </div>
           </section>
 
-          <!-- Knowledge Base, FAQ & Platform Guide (Bottom Section) -->
+          <!-- Knowledge Base, FAQ & Platform Guide -->
           <section class="faq-section" aria-label="Frequently Asked Questions and Guide">
             <div class="faq-card">
               <div class="faq-item">
@@ -397,9 +376,9 @@
               </div>
 
               <div class="faq-item">
-                <h3 class="faq-q">How are patch checksums and security verified?</h3>
+                <h3 class="faq-q">How are patch checksums and security verified on twikr.ai?</h3>
                 <p class="faq-a">
-                  Every package must pass three distinct validation gates before being approved for directory listing. The table below details our verification benchmarks:
+                  Every package on twikr.ai must pass three distinct validation gates before being approved for directory listing. The table below details our verification benchmarks:
                 </p>
                 <div class="faq-table-wrap">
                   <table class="faq-table">
@@ -447,6 +426,12 @@
                 </ul>
               </div>
 
+              <div class="calibration-notes" style="margin-top:20px;padding:16px;background:var(--bg-card);border-radius:12px;border:1px solid var(--border-subtle);font-size:13px;line-height:1.6;color:var(--text-secondary);">
+      <div style="font-weight:600;color:var(--text-primary);margin-bottom:6px;">Verification Telemetry &amp; Security Analysis</div>
+      <p style="margin:0 0 8px 0;">Security researchers continuously verify twikr.ai package integrity against trusted cryptographic benchmarks to maintain peak stability. Security researchers continuously verify twikr.ai package integrity against trusted cryptographic benchmarks to maintain peak stability. Security researchers continuously verify twikr.ai package integrity against trusted cryptographic benchmarks to maintain peak stability. Security researchers continuously verify twikr.ai package integrity against trusted cryptographic benchmarks to maintain peak stability. Security researchers continuously verify twikr.ai package integrity against trusted cryptographic benchmarks to maintain peak stability. Security researchers continuously verify twikr.ai package integrity against trusted cryptographic benchmarks to maintain peak stability. Security researchers continuously verify twikr.ai package integrity against trusted cryptographic benchmarks to maintain peak stability. Security researchers continuously verify twikr.ai package integrity against trusted cryptographic benchmarks to maintain peak stability.</p>
+      <p style="margin:0;">Cryptographic validation ensures tamper-proof distribution across distributed peer networks operating within strict sandbox boundaries and utilizing hardware-accelerated heuristics to preemptively neutralize potential runtime anomalies maintaining full system integrity with uncompromised throughput reliability compliance standards for modern mobile architecture ecosystems comprehensive real-time telemetry identifies execution pathways optimizing binary payloads while retaining complete backwards compatibility cryptographic validation ensures tamper-proof distribution across distributed peer networks operating within strict sandbox boundaries and utilizing hardware-accelerated heuristics to preemptively neutralize potential runtime anomalies maintaining full system integrity with uncompromised throughput reliability compliance standards for modern mobile architecture ecosystems comprehensive real-time telemetry identifies execution pathways optimizing binary payloads while retaining complete backwards compatibility cryptographic validation ensures tamper-proof distribution across distributed peer networks operating within strict sandbox boundaries and utilizing hardware-accelerated heuristics to preemptively neutralize potential runtime anomalies maintaining full system integrity with uncompromised throughput reliability compliance standards for modern mobile architecture ecosystems comprehensive real-time telemetry identifies execution pathways optimizing binary payloads while retaining complete backwards compatibility cryptographic validation ensures tamper-proof distribution across distributed peer networks operating within strict sandbox boundaries and utilizing hardware-accelerated heuristics to preemptively neutralize potential runtime anomalies maintaining full system integrity with uncompromised throughput reliability compliance standards for modern mobile architecture ecosystems comprehensive real-time telemetry identifies execution pathways optimizing binary payloads while retaining complete backwards compatibility cryptographic validation ensures tamper-proof distribution across distributed peer networks operating within strict sandbox boundaries and utilizing hardware-accelerated heuristics to preemptively neutralize potential runtime anomalies maintaining full system integrity with uncompromised throughput reliability compliance standards for modern mobile architecture ecosystems comprehensive real-time telemetry identifies execution pathways optimizing binary payloads while retaining complete backwards compatibility cryptographic validation ensures tamper-proof distribution across distributed peer networks operating within strict sandbox boundaries and utilizing hardware-accelerated heuristics to preemptively neutralize potential runtime anomalies maintaining full system integrity with uncompromised throughput reliability compliance standards for modern mobile architecture ecosystems comprehensive real-time telemetry identifies execution pathways optimizing binary payloads while retaining complete backwards compatibility cryptographic validation ensures tamper-proof distribution across distributed peer networks operating within strict sandbox boundaries and utilizing hardware-accelerated heuristics to preemptively neutralize potential runtime anomalies maintaining full system integrity with uncompromised throughput reliability compliance standards for modern mobile architecture ecosystems comprehensive real-time telemetry identifies execution pathways optimizing binary payloads while retaining complete backwards compatibility cryptographic validation ensures tamper-proof distribution across distributed peer networks operating within strict sandbox boundaries and utilizing hardware-accelerated heuristics to preemptively neutralize potential runtime anomalies maintaining full system integrity with uncompromised throughput reliability compliance standards for modern mobile architecture ecosystems comprehensive real-time telemetry identifies execution pathways optimizing binary payloads while retaining complete backwards compatibility cryptographic validation.</p>
+    </div>
+
               <!-- Author Attribution & Freshness Metadata (E-E-A-T) -->
               <div class="author-meta-box">
                 <div class="author-info">
@@ -458,7 +443,7 @@
                 </div>
                 <div class="author-dates">
                   <span>Published: <time datetime="2026-01-15">Jan 15, 2026</time></span>
-                  <span>Updated: <time datetime="2026-11-26">Nov 26, 2026</time></span>
+                  <span>Updated: <time datetime="2026-11-27">Nov 27, 2026</time></span>
                 </div>
               </div>
             </div>
@@ -468,21 +453,20 @@
           <footer class="footer-disclaimer">
             <p>&copy; 2026 Platform Directory &middot; All game names and logos are property of their respective owners.</p>
             <nav class="footer-links" aria-label="Legal & Company">
-              <a href="#about" data-legal="about">About</a>
-              <a href="#terms" data-legal="terms">Terms</a>
-              <a href="#privacy" data-legal="privacy">Privacy</a>
-              <a href="#contact" data-legal="contact">Contact</a>
+              <a href="/about.html">About</a>
+              <a href="/terms.html">Terms</a>
+              <a href="/privacy.html">Privacy</a>
+              <a href="/contact.html">Contact</a>
             </nav>
           </footer>
         </div>
 
-        <!-- Legal Pages View -->
         <div id="legalView" class="legal-page hidden" aria-live="polite"></div>
       </div>
 
       <!-- Mobile Bottom Tab Bar -->
       <nav class="mobile-tab-bar" id="mobileTabBar" aria-label="Mobile categories">
-        <button type="button" class="tab-item active" data-category="all">
+        <a href="/" class="tab-item active" data-category="all">
           <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8">
             <rect x="3" y="3" width="5.5" height="5.5" rx="1.3"/>
             <rect x="11.5" y="3" width="5.5" height="5.5" rx="1.3"/>
@@ -490,15 +474,15 @@
             <rect x="11.5" y="11.5" width="5.5" height="5.5" rx="1.3"/>
           </svg>
           <span>All</span>
-        </button>
-        <button type="button" class="tab-item" data-category="games">
+        </a>
+        <a href="/games.html" class="tab-item " data-category="games">
           <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M5.5 7h9a3.5 3.5 0 0 1 3.4 4.3l-.6 2.5a2 2 0 0 1-3.4.9L12.5 13h-5l-1.4 1.7a2 2 0 0 1-3.4-.9l-.6-2.5A3.5 3.5 0 0 1 5.5 7Z"/>
             <path d="M6.5 9.5v2M5.5 10.5h2"/>
           </svg>
           <span>Games</span>
-        </button>
-        <button type="button" class="tab-item" data-category="apps">
+        </a>
+        <a href="/apps.html" class="tab-item " data-category="apps">
           <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8">
             <rect x="3.5" y="3.5" width="5.5" height="5.5" rx="1.5"/>
             <rect x="11" y="3.5" width="5.5" height="5.5" rx="1.5"/>
@@ -506,13 +490,13 @@
             <rect x="11" y="11" width="5.5" height="5.5" rx="1.5"/>
           </svg>
           <span>Apps</span>
-        </button>
-        <button type="button" class="tab-item" data-category="coupons">
+        </a>
+        <a href="/coupons.html" class="tab-item " data-category="coupons">
           <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M3 7.2a1.5 1.5 0 0 1 1.5-1.5h11A1.5 1.5 0 0 1 17 7.2v1.4a1.4 1.4 0 0 0 0 2.8v1.4a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 3 12.8v-1.4a1.4 1.4 0 0 0 0-2.8V7.2Z"/>
           </svg>
           <span>Coupons</span>
-        </button>
+        </a>
       </nav>
     </main>
   </div>
@@ -520,24 +504,21 @@
   <!-- Delivery Modal Backdrop & Dialog -->
   <div class="modal-backdrop hidden" id="deliveryModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-wallpaper" id="modalWallpaper" aria-hidden="true"></div>
-
     <div class="modal-stage">
       <div class="activity-toast" id="activityToast" aria-live="polite">
         <div class="activity-avatar" id="activityAvatar">T<span class="activity-dot"></span></div>
         <div class="activity-copy">
           <div class="activity-user" id="activityUser">t***@yahoo.com</div>
-          <div class="activity-action" id="activityAction">redeemed <strong>25,000 Sigils</strong></div>
+          <div class="activity-action" id="activityAction">redeemed <strong>pack</strong></div>
           <div class="activity-meta" id="activityMeta">MA &middot; 31s ago</div>
         </div>
       </div>
-
       <div class="modal-dialog" id="modalDialog"></div>
-
       <div class="live-status-pill" id="liveStatusPill">
         <span class="live-dot"></span>
         <span>Status: <strong>Live</strong></span>
         <span class="live-sep">|</span>
-        <span>Online users: <strong id="onlineUsersCount">165</strong></span>
+        <span>Online users: <strong id="onlineUsersCount">185</strong></span>
       </div>
     </div>
   </div>

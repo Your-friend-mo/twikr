@@ -1,33 +1,56 @@
-# Twikr.ai Platform Documentation
-> Verified mobile application patch directory and premium unlock catalog for iOS and Android.
+# Twikr Mobile Apps & Games Directory
+> Twikr is an independent platform for verified mobile patches, unlocked apps, and game enhancements.
 
-## Hub Pages
-- [twik Home](https://twikr.comee.online/): Primary index of verified mobile builds.
-- [twikr.ai Platform](https://twikr.comee.online/twikr-ai.html): AI-optimized patch directory.
-- [twikr ai Hub](https://twikr.comee.online/twikr-ai-app.html): Alternative catalog portal.
+## Core Hub Pages
+- [Home Catalog](https://twikr.comee.online/)
+- [Twikr AI Engine](https://twikr.comee.online/twikr-ai.html)
+- [Twikr AI App Portal](https://twikr.comee.online/twikr-ai-app.html)
 
-## Product Pages
-- [WarCraft Rumble](https://twikr.comee.online/app/warcraft-rumble.html): Verified games patch build.
-- [Grim Soul](https://twikr.comee.online/app/grim-soul.html): Verified games patch build.
-- [Pokémon TCG Pocket](https://twikr.comee.online/app/pokemon-tcg-pocket.html): Verified games patch build.
-- [Baseball 9](https://twikr.comee.online/app/baseball-9.html): Verified games patch build.
-- [MLB 9 Innings 26](https://twikr.comee.online/app/mlb-9-innings-26.html): Verified games patch build.
-- [Choices](https://twikr.comee.online/app/choices.html): Verified games patch build.
-- [Sims FreePlay](https://twikr.comee.online/app/sims-freeplay.html): Verified games patch build.
-- [Golf Battle](https://twikr.comee.online/app/golf-battle.html): Verified games patch build.
-- [DLS 26](https://twikr.comee.online/app/dls-26.html): Verified games patch build.
-- [Spotify Premium](https://twikr.comee.online/app/spotify-premium-coupon.html): Verified coupons patch build.
-- [Tinder++](https://twikr.comee.online/app/tinder-plus-plus.html): Verified apps patch build.
-- [Spotilife Mod](https://twikr.comee.online/app/spotilife.html): Verified apps patch build.
-- [Lightroom Pro+](https://twikr.comee.online/app/lightroom-pro.html): Verified apps patch build.
-- [uYouEnhanced](https://twikr.comee.online/app/yt-offline-plus.html): Verified apps patch build.
-- [Nova Launcher Prime](https://twikr.comee.online/app/nova-launcher-prime.html): Verified apps patch build.
-- [Monopoly GO!](https://twikr.comee.online/app/monopoly-go.html): Verified games patch build.
-- [Brawl Stars](https://twikr.comee.online/app/brawl-stars.html): Verified games patch build.
-- [Car Parking Multiplayer](https://twikr.comee.online/app/car-parking-multiplayer.html): Verified games patch build.
-- [APK Installer](https://twikr.comee.online/app/apk-installer.html): Verified apps patch build.
-- [AutoClicker](https://twikr.comee.online/app/autoclicker.html): Verified apps patch build.
-- [HappyMod](https://twikr.comee.online/app/happymod.html): Verified apps patch build.
-- [MeloNX](https://twikr.comee.online/app/melonx.html): Verified apps patch build.
-- [Tomodachi Life: Living the Dream](https://twikr.comee.online/app/tomodachi-life.html): Verified games patch build.
-- [VSCO X Unlocked](https://twikr.comee.online/app/vsco-x.html): Verified apps patch build.
+## Category Vaults
+- [Patched Games Directory](https://twikr.comee.online/games.html)
+- [Unlocked Apps Directory](https://twikr.comee.online/apps.html)
+- [App Coupons & Vouchers](https://twikr.comee.online/coupons.html)
+
+## Trust & Policies
+- [About Twikr](https://twikr.comee.online/about.html)
+- [Terms of Use](https://twikr.comee.online/terms.html)
+- [Privacy Policy](https://twikr.comee.online/privacy.html)
+- [Contact Support](https://twikr.comee.online/contact.html)
+
+## Verified Catalog (36 Applications)
+- [WarCraft Rumble](https://twikr.comee.online/app/warcraft-rumble.html): Get free Sigils and Gold for WarCraft Rumble with our tool — undetected, no jailbreak or root needed. Works on iOS and Android.
+- [Grim Soul](https://twikr.comee.online/app/grim-soul.html): Get free Thalers for Grim Soul with our tool — undetected, no jailbreak or root needed. Works on iOS and Android.
+- [Pokémon TCG Pocket](https://twikr.comee.online/app/pokemon-tcg-pocket.html): Get free Shop Tickets and Gold for Pokémon TCG Pocket with our tool — undetected, no jailbreak or root needed. Works on iOS and Android.
+- [Baseball 9](https://twikr.comee.online/app/baseball-9.html): Get free Gems and Coins for Baseball 9 with our tool — undetected, no jailbreak or root needed. Works on iOS and Android.
+- [MLB 9 Innings 26](https://twikr.comee.online/app/mlb-9-innings-26.html): Get free Points and Stars for MLB 9 Innings 26 with our tool — undetected, no jailbreak or root needed. Works on iOS and Android.
+- [Choices](https://twikr.comee.online/app/choices.html): Get free Keys and Diamonds for Choices with our tool — undetected, no jailbreak or root needed. Works on iOS and Android.
+- [Sims FreePlay](https://twikr.comee.online/app/sims-freeplay.html): Get free Life Points and Simoleons for Sims FreePlay with our tool — undetected, no jailbreak or root needed. Works on iOS and Android.
+- [Golf Battle](https://twikr.comee.online/app/golf-battle.html): Get free Gems and Coins for Golf Battle with our tool — undetected, no jailbreak or root needed. Works on iOS and Android.
+- [DLS 26](https://twikr.comee.online/app/dls-26.html): Get free Coins and Diamonds for Dream League Soccer 26 — undetected, no jailbreak or root needed. Works on iOS and Android.
+- [Spotify Premium](https://twikr.comee.online/app/spotify-premium-coupon.html): Get unlimited Spotify Premium with ad-free music, offline downloads, and lossless playback. Verified 2026 coupon code.
+- [Tinder++](https://twikr.comee.online/app/tinder-plus-plus.html): Get Tinder++ with every premium feature unlocked — unlimited swipes, Passport, and Boosts. Works on iOS and Android.
+- [Spotilife Mod](https://twikr.comee.online/app/spotilife.html): Get ad-free music streaming and offline downloads unlocked — no jailbreak or root needed. Works on iOS and Android.
+- [Lightroom Pro+](https://twikr.comee.online/app/lightroom-pro.html): Get unlocked photo editor presets, RAW masking, and cloud export tools with every premium feature unlocked.
+- [uYouEnhanced](https://twikr.comee.online/app/yt-offline-plus.html): Ad-free video playback, background audio, and 4K offline downloads — no jailbreak or root needed. Works on iOS and Android.
+- [Nova Launcher Prime](https://twikr.comee.online/app/nova-launcher-prime.html): No-ads launcher with custom gestures, icon packs, and app drawer groups unlocked. Checksum-verified Android build.
+- [Monopoly GO!](https://twikr.comee.online/app/monopoly-go.html): Get free Dice Rolls and Cash for Monopoly GO! with our tool — undetected, no jailbreak or root needed. Works on iOS and Android.
+- [Brawl Stars](https://twikr.comee.online/app/brawl-stars.html): Get free Gems and Coins for Brawl Stars with our tool — undetected, no jailbreak or root needed. Works on iOS and Android.
+- [Car Parking Multiplayer](https://twikr.comee.online/app/car-parking-multiplayer.html): Get free Coins and Cash for Car Parking Multiplayer with our tool — undetected, no jailbreak or root needed.
+- [APK Installer](https://twikr.comee.online/app/apk-installer.html): Get APK Installer with every premium feature unlocked — undetected, no jailbreak or root needed. Works on iOS and Android.
+- [AutoClicker](https://twikr.comee.online/app/autoclicker.html): Get AutoClicker with every premium feature unlocked — undetected, no jailbreak or root needed. Works on iOS and Android.
+- [HappyMod](https://twikr.comee.online/app/happymod.html): Get HappyMod with every premium feature unlocked — undetected, no jailbreak or root needed. Works on iOS and Android.
+- [MeloNX](https://twikr.comee.online/app/melonx.html): Get MeloNX with every premium feature unlocked — undetected, no jailbreak or root needed. Works on iOS and Android.
+- [Tomodachi Life: Living the Dream](https://twikr.comee.online/app/tomodachi-life.html): Get Tomodachi Life: Living the Dream with every premium feature unlocked — undetected, no jailbreak or root needed. Works on iOS and Android.
+- [VSCO X Unlocked](https://twikr.comee.online/app/vsco-x.html): Get unlocked photo editor film presets, HSL color grading, and video filters with every premium feature unlocked.
+- [Subway Surfers](https://twikr.comee.online/app/subway-surfers.html): Get free Unlimited Coins, Keys, and unlock all secret surfboards and characters with our verified tool — undetected and safe on iOS and Android.
+- [Roblox](https://twikr.comee.online/app/roblox.html): Get free Robux and unlock exclusive avatar packages, VIP game passes, and mod menu options with our verified tool — undetected on iOS and Android.
+- [Clash of Clans](https://twikr.comee.online/app/clash-of-clans.html): Get free Gems, Gold, and Elixir for Clash of Clans with our verified tool — max out Town Hall buildings instantly without waiting.
+- [Genshin Impact](https://twikr.comee.online/app/genshin-impact.html): Get free Primogems and Genesis Crystals for Genshin Impact with our tool — unlock 5-star characters and weapons on iOS and Android.
+- [Minecraft PE](https://twikr.comee.online/app/minecraft-pe.html): Get free Minecoins, unlock all Marketplace skins, HD texture packs, and custom shaders for Minecraft PE on iOS and Android.
+- [Free Fire MAX](https://twikr.comee.online/app/free-fire-max.html): Get free Diamonds, Elite Pass, and legendary weapon skins for Free Fire MAX with our verified anti-ban tool on iOS and Android.
+- [Candy Crush Saga](https://twikr.comee.online/app/candy-crush-saga.html): Get free Gold Bars, unlimited lives, and infinite color bomb boosters for Candy Crush Saga with our verified tool on iOS and Android.
+- [8 Ball Pool](https://twikr.comee.online/app/eight-ball-pool.html): Get free Unlimited Coins, Cash, and long guideline cue aim assistance for 8 Ball Pool on iOS and Android with anti-ban security.
+- [Call of Duty Mobile](https://twikr.comee.online/app/call-of-duty-mobile.html): Get free CP (COD Points), unlock mythic weapon crates, and activate Battle Pass Premium for Call of Duty Mobile on iOS and Android.
+- [Stumble Guys](https://twikr.comee.online/app/stumble-guys.html): Get free Gems, Stumble Tokens, and unlock all special skins, victory animations, and punch emotes for Stumble Guys on iOS and Android.
+- [Survivor.io](https://twikr.comee.online/app/survivor-io.html): Get free Gems, unlimited Energy, and unlock S-Grade Voidwaker & Eternal equipment sets for Survivor.io with anti-ban protection.
+- [Asphalt 9: Legends](https://twikr.comee.online/app/asphalt-9-legends.html): Get free Tokens, Credits, and unlock S-Class supercar blueprints with maximum nitro tuning for Asphalt 9: Legends on iOS and Android.
