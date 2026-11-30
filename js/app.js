@@ -817,7 +817,7 @@
           </div>
         `
         : `
-          <div class="modal-head-glass">
+          <div class="modal-head-glass" style="${app.wallpaperUrl ? `background: linear-gradient(180deg, rgba(20,20,26,0.65), rgba(20,20,26,0.95)), url('${app.wallpaperUrl}') center/cover no-repeat;` : ''}">
             <button type="button" class="modal-back-pill" data-modal-close>&larr; Back</button>
             <div class="modal-app-icon-lg">${modalIcon}</div>
             <h3 class="modal-head-title" id="modalTitle">${app.name}</h3>
