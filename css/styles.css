@@ -149,8 +149,9 @@ button {
 }
 
 /* ==========================================================================
-   macOS Window Frame
+   macOS Window Frame & Shell
    ========================================================================== */
+.window-shell,
 .window-frame {
   position: relative;
   z-index: 1;
@@ -160,8 +161,84 @@ button {
   border-radius: 18px;
   box-shadow: var(--win-shadow), var(--rim);
   display: flex;
+  flex-direction: column;
   overflow: hidden;
   transition: background var(--theme-transition), box-shadow var(--theme-transition);
+}
+
+.window-chrome {
+  height: 48px;
+  min-height: 48px;
+  background: var(--side);
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+  border-bottom: 0.5px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  user-select: none;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 10;
+}
+
+.window-chrome-center {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+}
+
+.window-chrome-right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+}
+
+.brand-badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px;
+  background: var(--fill);
+  border: 0.5px solid var(--line);
+  border-radius: 9999px;
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 600;
+  font-size: 13px;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.brand-badge-pill:hover {
+  background: var(--fill-strong);
+}
+
+.brand-icon {
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.brand-icon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.window-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  overflow: hidden;
+  position: relative;
 }
 
 /* ==========================================================================
@@ -184,18 +261,36 @@ button {
 .traffic-lights {
   display: flex;
   gap: 8px;
+  align-items: center;
+}
+
+.sidebar .traffic-lights {
   padding: 0 6px 18px;
 }
 
-.tl {
+.traffic-lights .light,
+.traffic-lights .tl,
+.tl,
+.light {
   width: 12px;
   height: 12px;
   border-radius: 50%;
   box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.14);
 }
-.tl-red { background: #ff5f57; }
-.tl-yellow { background: #febc2e; }
-.tl-green { background: #28c840; }
+.traffic-lights .light.close,
+.traffic-lights .tl-red,
+.tl-red,
+.light.close { background: #ff5f57; }
+
+.traffic-lights .light.min,
+.traffic-lights .tl-yellow,
+.tl-yellow,
+.light.min { background: #febc2e; }
+
+.traffic-lights .light.max,
+.traffic-lights .tl-green,
+.tl-green,
+.light.max { background: #28c840; }
 
 .brand-header {
   display: flex;
@@ -366,6 +461,7 @@ button {
 /* ==========================================================================
    Main Pane & Top Toolbar
    ========================================================================== */
+.content-panel,
 .main-pane {
   flex: 1;
   min-width: 0;
@@ -373,9 +469,26 @@ button {
   display: flex;
   flex-direction: column;
   position: relative;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
   transition: background var(--theme-transition);
 }
 
+.content-panel::-webkit-scrollbar,
+.main-pane::-webkit-scrollbar {
+  width: 8px;
+}
+
+.content-panel::-webkit-scrollbar-thumb,
+.main-pane::-webkit-scrollbar-thumb {
+  background: var(--line2);
+  border-radius: 100px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+.content-toolbar,
 .toolbar {
   height: 54px;
   flex-shrink: 0;
@@ -388,6 +501,8 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  position: sticky;
+  top: 0;
   z-index: 5;
 }
 
@@ -513,42 +628,65 @@ button {
   background-clip: content-box;
 }
 
+.hero-hub,
 .search-hero {
-  padding: 48px 0 36px;
+  padding: 48px 24px 36px;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
+  width: 100%;
 }
 
+.hero-glyph-stage,
 .hero-mark-wrap {
   position: relative;
   margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
 }
 
+.hero-glyph-backglow,
 .hero-mark-glow {
   position: absolute;
   inset: -14px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(139, 92, 246, 0.45), transparent 70%);
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.45), transparent 70%);
   filter: blur(14px);
   animation: pulseGlow 5s ease-in-out infinite;
+  pointer-events: none;
 }
 
+.hero-glyph-core,
 .hero-mark {
   position: relative;
-  width: 56px;
-  height: 56px;
+  width: 56px !important;
+  height: 56px !important;
+  min-width: 56px !important;
+  min-height: 56px !important;
+  max-width: 56px !important;
+  max-height: 56px !important;
   border-radius: 17px;
   overflow: hidden;
-  box-shadow: 0 12px 28px rgba(124, 92, 242, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  box-shadow: 0 12px 28px rgba(56, 189, 248, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.4);
   animation: markFloat 6s ease-in-out infinite;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
+.hero-glyph-core svg,
 .hero-mark svg {
-  width: 100%;
-  height: 100%;
-  display: block;
+  width: 56px !important;
+  height: 56px !important;
+  min-width: 56px !important;
+  min-height: 56px !important;
+  max-width: 56px !important;
+  max-height: 56px !important;
+  display: block !important;
 }
 
 @keyframes markFloat {
@@ -2056,19 +2194,23 @@ button {
     background: var(--main);
   }
 
-  .bg-ambient,
-  .sidebar,
-  .toolbar,
-  .search-hero,
-  .app-grid {
-    display: none;
-  }
-
+  .window-shell,
   .window-frame {
     width: 100%;
     height: 100dvh;
     border-radius: 0;
     box-shadow: none;
+  }
+
+  .window-chrome,
+  .bg-ambient,
+  .sidebar,
+  .toolbar,
+  .content-toolbar,
+  .search-hero,
+  .hero-hub,
+  .app-grid {
+    display: none !important;
   }
 
   .mobile-header {

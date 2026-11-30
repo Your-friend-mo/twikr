@@ -25,7 +25,7 @@
   const toolbarTitle = document.getElementById("toolbarTitle");
   const toolbarBadge = document.getElementById("toolbarBadge");
   const platformSegment = document.getElementById("platformSegment");
-  const sortToggleBtn = document.getElementById("sortToggleBtn");
+  const sortToggleBtn = document.getElementById("sortToggleBtn") || document.getElementById("sortToggle");
   const sortLabel = document.getElementById("sortLabel");
   const sortIcon = document.getElementById("sortIcon");
   const themeSegment = document.getElementById("themeSegment");
@@ -44,7 +44,7 @@
   const mobileAppList = document.getElementById("mobileAppList");
   const emptyState = document.getElementById("emptyState");
   const emptyResetBtn = document.getElementById("emptyResetBtn");
-  const brandResetBtn = document.getElementById("brandResetBtn");
+  const brandResetBtn = document.getElementById("brandResetBtn") || document.getElementById("brandReset");
   const catalogView = document.getElementById("catalogView");
   const legalView = document.getElementById("legalView");
   const contentScroll = document.getElementById("contentScroll");
@@ -471,17 +471,23 @@
     }
 
     // Sync active nav buttons
-    sidebarNav.querySelectorAll(".nav-item").forEach((btn) => {
-      btn.classList.toggle("active", btn.dataset.category === state.category);
-    });
-    mobileTabBar.querySelectorAll(".tab-item").forEach((btn) => {
-      btn.classList.toggle("active", btn.dataset.category === state.category);
-    });
+    if (sidebarNav) {
+      sidebarNav.querySelectorAll(".nav-item").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.category === state.category);
+      });
+    }
+    if (mobileTabBar) {
+      mobileTabBar.querySelectorAll(".tab-item").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.category === state.category);
+      });
+    }
 
     // Sync suggestion chips
-    suggestionChips.querySelectorAll(".chip").forEach((chip) => {
-      chip.classList.toggle("active", chip.dataset.query.toLowerCase() === state.query.trim().toLowerCase());
-    });
+    if (suggestionChips) {
+      suggestionChips.querySelectorAll(".chip").forEach((chip) => {
+        chip.classList.toggle("active", chip.dataset.query.toLowerCase() === state.query.trim().toLowerCase());
+      });
+    }
 
     if (items.length === 0) {
       appGrid.innerHTML = "";
@@ -1056,47 +1062,59 @@
       if (state.legalView) closeLegalPage();
       renderCatalog();
     };
-    sidebarNav.addEventListener("click", onCategoryClick);
-    mobileTabBar.addEventListener("click", onCategoryClick);
+    if (sidebarNav) sidebarNav.addEventListener("click", onCategoryClick);
+    if (mobileTabBar) mobileTabBar.addEventListener("click", onCategoryClick);
 
     // Brand reset
-    brandResetBtn.addEventListener("click", () => {
-      state.category = "all";
-      state.platform = "all";
-      state.query = "";
-      if (state.legalView) closeLegalPage();
-      syncSearchUI();
-      platformSegment.querySelectorAll(".seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.platform === "all"));
-      renderCatalog();
-    });
+    if (brandResetBtn) {
+      brandResetBtn.addEventListener("click", () => {
+        state.category = "all";
+        state.platform = "all";
+        state.query = "";
+        if (state.legalView) closeLegalPage();
+        syncSearchUI();
+        if (platformSegment) {
+          platformSegment.querySelectorAll(".seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.platform === "all"));
+        }
+        renderCatalog();
+      });
+    }
 
     // Platform filter
-    platformSegment.addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-platform]");
-      if (!btn) return;
-      state.platform = btn.dataset.platform;
-      platformSegment.querySelectorAll(".seg-btn").forEach((b) => b.classList.toggle("active", b === btn));
-      renderCatalog();
-    });
+    if (platformSegment) {
+      platformSegment.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-platform]");
+        if (!btn) return;
+        state.platform = btn.dataset.platform;
+        platformSegment.querySelectorAll(".seg-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        renderCatalog();
+      });
+    }
 
     // Sort toggle (Popular <-> A-Z)
-    sortToggleBtn.addEventListener("click", () => {
-      state.sort = state.sort === "popular" ? "az" : "popular";
-      sortLabel.textContent = state.sort === "popular" ? "Popular" : "A–Z";
-      sortIcon.innerHTML = state.sort === "popular" ? SVG.flame : SVG.az;
-      renderCatalog();
-    });
+    if (sortToggleBtn) {
+      sortToggleBtn.addEventListener("click", () => {
+        state.sort = state.sort === "popular" ? "az" : "popular";
+        if (sortLabel) sortLabel.textContent = state.sort === "popular" ? "Popular" : "A–Z";
+        if (sortIcon) sortIcon.innerHTML = state.sort === "popular" ? SVG.flame : SVG.az;
+        renderCatalog();
+      });
+    }
 
     // Theme toggles
-    themeSegment.addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-theme-set]");
-      if (!btn) return;
-      applyTheme(btn.dataset.themeSet);
-    });
+    if (themeSegment) {
+      themeSegment.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-theme-set]");
+        if (!btn) return;
+        applyTheme(btn.dataset.themeSet);
+      });
+    }
 
-    mobileThemeBtn.addEventListener("click", () => {
-      applyTheme(state.theme === "dark" ? "light" : "dark");
-    });
+    if (mobileThemeBtn) {
+      mobileThemeBtn.addEventListener("click", () => {
+        applyTheme(state.theme === "dark" ? "light" : "dark");
+      });
+    }
 
     // Search inputs
     const syncUrlQuery = (q) => {
@@ -1119,10 +1137,10 @@
       renderCatalog();
       syncUrlQuery(state.query);
     };
-    desktopSearchInput.addEventListener("input", onSearchInput);
-    mobileSearchInput.addEventListener("input", onSearchInput);
-    desktopSearchInput.addEventListener("focus", syncSearchUI);
-    desktopSearchInput.addEventListener("blur", syncSearchUI);
+    if (desktopSearchInput) desktopSearchInput.addEventListener("input", onSearchInput);
+    if (mobileSearchInput) mobileSearchInput.addEventListener("input", onSearchInput);
+    if (desktopSearchInput) desktopSearchInput.addEventListener("focus", syncSearchUI);
+    if (desktopSearchInput) desktopSearchInput.addEventListener("blur", syncSearchUI);
 
     const onSearchKeydown = (e) => {
       if (e.key === "Enter") {
@@ -1132,44 +1150,52 @@
         clearSearch();
       }
     };
-    desktopSearchInput.addEventListener("keydown", onSearchKeydown);
-    mobileSearchInput.addEventListener("keydown", onSearchKeydown);
+    if (desktopSearchInput) desktopSearchInput.addEventListener("keydown", onSearchKeydown);
+    if (mobileSearchInput) mobileSearchInput.addEventListener("keydown", onSearchKeydown);
 
     const clearSearch = () => {
       state.query = "";
       syncSearchUI();
       renderCatalog();
       syncUrlQuery("");
-      desktopSearchInput.focus();
+      if (desktopSearchInput) desktopSearchInput.focus();
     };
-    desktopSearchClear.addEventListener("click", clearSearch);
-    mobileSearchClear.addEventListener("click", () => {
-      state.query = "";
-      syncSearchUI();
-      renderCatalog();
-      syncUrlQuery("");
-    });
+    if (desktopSearchClear) desktopSearchClear.addEventListener("click", clearSearch);
+    if (mobileSearchClear) {
+      mobileSearchClear.addEventListener("click", () => {
+        state.query = "";
+        syncSearchUI();
+        renderCatalog();
+        syncUrlQuery("");
+      });
+    }
 
     // Suggestion chips
-    suggestionChips.addEventListener("click", (e) => {
-      const chip = e.target.closest(".chip");
-      if (!chip) return;
-      state.query = state.query.toLowerCase() === chip.dataset.query.toLowerCase() ? "" : chip.dataset.query;
-      syncSearchUI();
-      renderCatalog();
-      syncUrlQuery(state.query);
-    });
+    if (suggestionChips) {
+      suggestionChips.addEventListener("click", (e) => {
+        const chip = e.target.closest(".chip");
+        if (!chip) return;
+        state.query = state.query.toLowerCase() === chip.dataset.query.toLowerCase() ? "" : chip.dataset.query;
+        syncSearchUI();
+        renderCatalog();
+        syncUrlQuery(state.query);
+      });
+    }
 
     // Empty reset
-    emptyResetBtn.addEventListener("click", () => {
-      state.category = "all";
-      state.platform = "all";
-      state.query = "";
-      syncSearchUI();
-      syncUrlQuery("");
-      platformSegment.querySelectorAll(".seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.platform === "all"));
-      renderCatalog();
-    });
+    if (emptyResetBtn) {
+      emptyResetBtn.addEventListener("click", () => {
+        state.category = "all";
+        state.platform = "all";
+        state.query = "";
+        syncSearchUI();
+        syncUrlQuery("");
+        if (platformSegment) {
+          platformSegment.querySelectorAll(".seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.platform === "all"));
+        }
+        renderCatalog();
+      });
+    }
 
     // Open Modal delegation
     document.addEventListener("click", (e) => {
