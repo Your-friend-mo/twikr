@@ -3,8 +3,8 @@
 
 ## Core Hub Pages
 - [Home Catalog](https://twikr.comee.online/)
-- [Twikr AI Engine](https://twikr.comee.online/twikr-ai.html)
-- [Twikr AI App Portal](https://twikr.comee.online/twikr-ai-app.html)
+
+
 
 ## Category Vaults
 - [Patched Games Directory](https://twikr.comee.online/games.html)
